@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Recrulyx</title>
+<meta name="description" content="Tell us about the role you're hiring for, or the role you're looking for. No hire, no fee.">
+<meta property="og:title" content="Contact | Recrulyx">
+<meta property="og:description" content="Tell us about the role you're hiring for, or the role you're looking for. No hire, no fee.">
+<meta property="og:image" content="assets/og-logo.png">
+<meta name="theme-color" content="#06123a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Recrulyx home"><img src="assets/logo-white.png" alt="Recrulyx" width="126" height="34"></a>
+<button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="how-we-work.html">How we work</a><a href="candidates.html">Candidates</a><a href="contact.html" class="active" aria-current="page">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero page-hero" style="background-image:url(assets/banner-contact.webp)"><div class="wrap">
+<div class="eyebrow">Contact</div>
+<h1>Let's talk about your next hire</h1>
+<p class="lead">Tell us about the role. We'll tell you honestly if we can help, and you only pay if you hire.</p>
+</div></section>
+<section class="soft"><div class="wrap two">
+<div>
+<h2>Get in touch</h2>
+<p>Hiring for a tech or specialized role, or looking for your next one? Send us a message and we'll get back to you.</p>
+<ul class="ticks" style="margin:24px 0"><li>No hire, no fee</li><li>Confidential conversations for senior roles</li><li>Companies and candidates worldwide</li></ul>
+<p><a class="btn" style="background:var(--navy)" href="https://www.linkedin.com/company/recrulyx/" target="_blank" rel="noopener">Message us on LinkedIn</a></p>
+
+</div>
+<form class="panel" id="contact-form" data-email="">
+<label for="type">I am</label>
+<select id="type" name="type"><option value="employer">Hiring for a role</option><option value="candidate">Looking for a job</option></select>
+<div class="row"><div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div>
+<label for="company">Company or current role</label><input id="company" name="company">
+<label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us about the role, location and timeline, or what you're looking for."></textarea>
+<button class="btn" type="submit">Send message</button>
+<p class="note" id="form-note" style="margin-top:12px">This opens your email app with the message filled in.</p>
+</form>
+</div></section>
+<script>
+(function(){
+ var f=document.getElementById('contact-form'),q=new URLSearchParams(location.search);
+ if(q.get('type')==='candidate')f.type.value='candidate';
+ f.addEventListener('submit',function(e){
+  e.preventDefault();var to=f.dataset.email;
+  if(!to){document.getElementById('form-note').textContent='The contact form is not connected yet. Please message us on LinkedIn for now.';return;}
+  var subj=(f.type.value==='candidate'?'Candidate enquiry':'Hiring enquiry')+' from '+f.name.value;
+  var body=f.message.value+'\n\nName: '+f.name.value+'\nEmail: '+f.email.value+'\nCompany/role: '+f.company.value;
+  location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+ });
+})();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div><img src="assets/logo-dark.png" alt="Recrulyx" width="89" height="24" style="margin-bottom:8px">Your Digital Talent Solutions Partner. Connecting Talent. Building Teams. Powering Growth.</div>
+<nav><a href="index.html">Home</a><a href="services.html">Services</a><a href="how-we-work.html">How we work</a><a href="candidates.html">Candidates</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/recrulyx/" target="_blank" rel="noopener">LinkedIn</a></nav>
+</div></footer>
+</body>
+</html>
