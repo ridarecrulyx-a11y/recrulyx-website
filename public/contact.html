@@ -43,19 +43,25 @@
 <label for="company">Company or current role</label><input id="company" name="company">
 <label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us about the role, location and timeline, or what you're looking for."></textarea>
 <button class="btn" type="submit">Send message</button>
-<p class="note" id="form-note" style="margin-top:12px">This opens your email app with the message filled in.</p>
+<p class="note" id="form-note" style="margin-top:12px">Your message goes straight to our team.</p>
 </form>
 </div></section>
 <script>
 (function(){
- var f=document.getElementById('contact-form'),q=new URLSearchParams(location.search);
+ var f=document.getElementById('contact-form'),note=document.getElementById('form-note'),btn=f.querySelector('button'),q=new URLSearchParams(location.search);
  if(q.get('type')==='candidate')f.type.value='candidate';
  f.addEventListener('submit',function(e){
   e.preventDefault();var to=f.dataset.email;
-  if(!to){document.getElementById('form-note').textContent='The contact form is not connected yet. Please message us on LinkedIn for now.';return;}
-  var subj=(f.type.value==='candidate'?'Candidate enquiry':'Hiring enquiry')+' from '+f.name.value;
-  var body=f.message.value+'\n\nName: '+f.name.value+'\nEmail: '+f.email.value+'\nCompany/role: '+f.company.value;
-  location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  if(!to){note.textContent='The contact form is not connected yet. Please message us on LinkedIn for now.';return;}
+  var kind=f.type.value==='candidate'?'Candidate enquiry':'Hiring enquiry';
+  btn.disabled=true;btn.textContent='Sending...';note.textContent='';
+  fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({_subject:kind+' from '+f.name.value+' (recrulyx website)',_template:'table',_replyto:f.email.value,
+    'Enquiry type':kind,Name:f.name.value,Email:f.email.value,'Company or role':f.company.value,Message:f.message.value})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw d;});})
+  .then(function(){f.reset();note.style.color='#14866d';note.textContent='Thank you! Your message has been sent. We\'ll get back to you soon.';})
+  .catch(function(){note.style.color='#c0392b';note.textContent='Sorry, something went wrong. Please try again or message us on LinkedIn.';})
+  .finally(function(){btn.disabled=false;btn.textContent='Send message';});
  });
 })();
 </script>
